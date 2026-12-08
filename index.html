@@ -3421,8 +3421,6 @@ html .lang-toggle,html .lang-toggle *{color:var(--ed-ink,#2b2118)!important}
 html .lang-toggle:hover,html .lang-toggle:hover *{color:var(--ed-accent-deep,#8a3b1e)!important}
 html.lang-en .lang-toggle{background:#fbeee0!important;border-color:var(--ed-accent,#b0532c)!important}
 html.lang-en .lang-toggle,html.lang-en .lang-toggle *{color:var(--ed-accent-deep,#8a3b1e)!important}
-#gt-el,.goog-te-banner-frame,iframe.skiptranslate,.goog-te-balloon-frame,#goog-gt-tt,.goog-tooltip,.goog-te-spinner-pos,[class^="VIpgJd-"][class*="OEVmcd"]{display:none!important;visibility:hidden!important}
-html body{top:0!important}
 .goog-text-highlight{background:none!important;box-shadow:none!important}
 font{background:none!important;box-shadow:none!important}
 html.translated-ltr font,html.translated-rtl font,html.lang-en font{color:inherit!important;font:inherit!important;letter-spacing:inherit!important}
@@ -16343,25 +16341,20 @@ document.addEventListener('click',function(e){var b=e.target.closest&&e.target.c
 window.caBackup={open:open};
 })();</script>
 <script id="lang143-js">!function(){
-var KEY='contraluz-lang',SRC='https://translate.google.com/translate_a/element.js?cb=__ctGT',loading=0,ready=0,queue=null;
-function pref(){try{return localStorage.getItem(KEY)==='en'?'en':'es'}catch(e){return'es'}}
-function save(l){try{localStorage.setItem(KEY,l)}catch(e){}}
-function note(t){var n=document.querySelector('.lang-note');if(!n){n=document.createElement('div');n.className='lang-note notranslate';n.setAttribute('translate','no');n.setAttribute('role','status');document.body.appendChild(n)}n.textContent=t;clearTimeout(note.t);note.t=setTimeout(function(){n.remove()},5200)}
-function mark(){document.querySelectorAll('.brand,.brand-mark,.lang-toggle,.ft-bottom span,code,pre,.kp-alias em').forEach(function(e){e.classList.add('notranslate');e.setAttribute('translate','no')})}
-function ui(){var en=document.documentElement.classList.contains('lang-en');document.querySelectorAll('[data-lang-toggle]').forEach(function(b){b.classList.toggle('is-busy',!!loading&&!ready);var c=b.querySelector('.lang-cur');if(c)c.textContent=en?'ES':'EN';b.setAttribute('aria-label',en?'Volver a la versión original en español':'Translate this site into English');b.title=en?'Volver al español original':'Ver la web en inglés (traducción automática)'})}
-function combo(){return document.querySelector('#gt-el select.goog-te-combo, select.goog-te-combo')}
-function apply(l,tries){var c=combo();if(!c){if((tries||0)<60){setTimeout(function(){apply(l,(tries||0)+1)},150)}else{fail()}return}
- c.value=l;c.dispatchEvent(new Event('change'));document.documentElement.classList.toggle('lang-en',l==='en');document.documentElement.lang=l;ui();
- if(l==='es')setTimeout(function(){if(document.documentElement.classList.contains('translated-ltr')||document.documentElement.classList.contains('translated-rtl')){location.reload()}},1400)}
-function fail(){loading=0;document.documentElement.classList.remove('lang-en');save('es');ui();note('No se ha podido cargar el traductor. Necesita conexión a internet.')}
-function load(cb){if(ready){cb();return}queue=cb;if(loading)return;loading=1;ui();
- var d=document.getElementById('gt-el');if(!d){d=document.createElement('div');d.id='gt-el';d.className='notranslate';document.body.appendChild(d)}
- window.__ctGT=function(){try{new google.translate.TranslateElement({pageLanguage:'es',includedLanguages:'en,es',autoDisplay:false},'gt-el');ready=1;loading=0;ui();var q=queue;queue=null;if(q)q()}catch(e){fail()}};
- var s=document.createElement('script');s.src=SRC;s.async=true;s.onerror=fail;document.head.appendChild(s);setTimeout(function(){if(!ready)fail()},12000)}
-function setLang(l){save(l);mark();if(l==='es'&&!ready){document.documentElement.classList.remove('lang-en');ui();return}
- load(function(){apply(l)});if(l==='en')note('Translating with Google Translate (automatic translation). Click ES to return to the original Spanish.')}
-document.addEventListener('click',function(e){var b=e.target.closest('[data-lang-toggle]');if(!b)return;e.preventDefault();setLang(document.documentElement.classList.contains('lang-en')?'es':'en')});
-function init(){mark();ui();if(pref()==='en')setLang('en')}
+/* v152 · la traducción usa el proxy web de Google Translate (dirección *.translate.goog): traduce la página entera,
+   también lo que se genera al navegar, sin depender del widget antiguo de Google, que fallaba */
+var H=location.hostname,PROXY=/\.translate\.goog$/.test(H);
+function note(t){var n=document.querySelector('.lang-note');if(!n){n=document.createElement('div');n.className='lang-note notranslate';n.setAttribute('translate','no');n.setAttribute('role','status');document.body.appendChild(n)}n.textContent=t;clearTimeout(note.t);note.t=setTimeout(function(){n.remove()},6000)}
+function enc(h){return h.replace(/-/g,'--').replace(/\./g,'-')}
+function dec(h){return h.replace(/--/g,'\u0001').replace(/-/g,'.').replace(/\u0001/g,'-')}
+function toEN(){var path=location.pathname,q='_x_tr_sl=es&_x_tr_tl=en&_x_tr_hl=en&_x_tr_pto=wapp';location.href='https://'+enc(H)+'.translate.goog'+path+'?'+q+location.hash}
+function toES(){location.href='https://'+dec(H.replace(/\.translate\.goog$/,''))+location.pathname+location.hash}
+function ui(){document.documentElement.classList.toggle('lang-en',PROXY);document.querySelectorAll('[data-lang-toggle]').forEach(function(b){var c=b.querySelector('.lang-cur');if(c)c.textContent=PROXY?'ES':'EN';b.setAttribute('aria-label',PROXY?'Volver a la versión original en español':'Translate this site into English');b.title=PROXY?'Volver al español original':'Ver la web en inglés (traducción automática de Google)'})}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-lang-toggle]');if(!b)return;e.preventDefault();
+ if(PROXY){toES();return}
+ if(location.protocol!=='https:'||/^(localhost|127\.|\[)/.test(H)){note('La traducción al inglés funciona en la web publicada: 1pablazo1.github.io/miweb-publica');return}
+ b.classList.add('is-busy');note('Opening the English version (Google Translate)…');toEN()});
+function init(){ui();document.querySelectorAll('.brand,.brand-mark,.lang-toggle,code,pre').forEach(function(e){e.classList.add('notranslate');e.setAttribute('translate','no')})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()}();</script>
 <script id="ct-tags-js">!function(){function sid(){return(location.hash||'#/').replace(/^#\/?/,'').split(/[?#\/]/)[0]}
 function place(){var se=document.getElementById(sid());if(!se||se.hidden)return;var tg=se.querySelector('.ct-tags');if(!tg)return;
