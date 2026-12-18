@@ -11090,7 +11090,7 @@ html body main>section.v31-topic#apuntes .ap-card.is-draft .ap-kicker{opacity:.8
 .nav-series-thumb.gt-has-cover{background-image:none!important}
 
 #atlas .atlas-wrap{max-width:1180px;margin:0 auto;padding:clamp(28px,5vw,56px) clamp(18px,4vw,40px) 64px}
-#atlas .atlas-art .v31-art-frame img{object-fit:cover;object-position:50% 62%;background:#dfe7ea}
+#atlas .atlas-art .v31-art-frame img{object-fit:cover;object-position:50% 50%;background:#dfe7ea}
 #atlas .atlas-group{margin:0 0 clamp(36px,6vw,64px)}
 #atlas .atlas-ghead{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid var(--ed-rule,#e3d8cb);padding-bottom:12px;margin-bottom:22px}
 #atlas .atlas-ghead h2{font:400 clamp(26px,3vw,36px)/1.1 "DM Serif Display",Georgia,serif;margin:0;color:var(--ed-ink,#1d1814)}
