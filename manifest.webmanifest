@@ -1,0 +1,30 @@
+{
+ "name": "Contraluz",
+ "short_name": "Contraluz",
+ "lang": "es",
+ "id": "/miweb-publica/",
+ "start_url": "./",
+ "scope": "/miweb-publica/",
+ "display": "standalone",
+ "background_color": "#f8f4ee",
+ "theme_color": "#f8f4ee",
+ "description": "Apuntes y lectura crítica",
+ "icons": [
+  {
+   "src": "icons/192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/512-m.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
