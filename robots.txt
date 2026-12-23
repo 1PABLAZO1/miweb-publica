@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+# fragmentos que la web carga por dentro: no son páginas
+Disallow: /sec/*.html
+Disallow: /en/sec/*.html
+
+Sitemap: https://contraluzworld.com/sitemap.xml
